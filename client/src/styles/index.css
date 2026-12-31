@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-coral-200 text-ink-900;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal tracking-[-0.015em] text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink-900/25 ring-offset-2 ring-offset-paper;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-200;
+    border: 3px solid #f5f2ea;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300;
+  }
+}
+
+@layer components {
+  .kx-shell {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  .kx-display {
+    @apply font-display font-normal tracking-[-0.02em] text-ink-900;
+  }
+
+  .kx-eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-label text-ink-400;
+  }
+
+  .kx-rule {
+    @apply h-px w-full bg-ink-100;
+  }
+
+  .kx-card {
+    @apply rounded-card border border-ink-100 bg-white;
+  }
+
+  /* Page title: compact on phones, editorial from tablet up. */
+  .kx-page-title {
+    @apply font-display text-[23px] leading-[1.15] text-ink-900 sm:text-[32px] sm:leading-tight lg:text-[38px];
+  }
+
+  /* Panel rhythm on phones, plain section on desktop. */
+  .kx-mpanel {
+    @apply rounded-panel bg-white p-5 shadow-card lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none;
+  }
+
+  .kx-mpanel-tight {
+    @apply rounded-panel bg-white p-4 shadow-card lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none;
+  }
+
+  .kx-panel {
+    @apply rounded-panel bg-white shadow-card;
+  }
+
+  .kx-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .kx-btn-primary {
+    @apply kx-btn bg-ink-900 text-paper hover:bg-ink-800 active:translate-y-px;
+  }
+
+  .kx-btn-coral {
+    @apply kx-btn bg-coral-500 text-white hover:bg-coral-600 active:translate-y-px;
+  }
+
+  .kx-btn-ghost {
+    @apply kx-btn border border-ink-200 bg-transparent text-ink-700 hover:border-ink-400 hover:text-ink-900;
+  }
+
+  .kx-btn-quiet {
+    @apply kx-btn px-3 py-2 text-ink-500 hover:bg-ink-50 hover:text-ink-900;
+  }
+
+  .kx-btn-sm {
+    @apply px-3.5 py-2 text-[12px];
+  }
+
+  .kx-input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900
+      placeholder:text-ink-300 focus:border-ink-400 focus:outline-none focus:ring-2 focus:ring-ink-900/5;
+  }
+
+  .kx-label {
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-label text-ink-400;
+  }
+
+  .kx-chip {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink-200 bg-transparent px-3.5 py-[7px]
+      text-[12px] font-medium text-ink-600 transition hover:border-ink-400 hover:text-ink-900;
+  }
+
+  .kx-chip-active {
+    @apply border-ink-900 bg-ink-900 text-paper hover:border-ink-900 hover:text-paper;
+  }
+
+  .kx-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.08em];
+  }
+
+  .kx-tag {
+    @apply text-[11px] font-medium text-coral-600;
+  }
+
+  .kx-link {
+    @apply font-medium text-ink-800 underline decoration-coral-300 decoration-[1.5px] underline-offset-4 hover:text-ink-900;
+  }
+
+  .kx-hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kx-hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .kx-skeleton {
+    @apply rounded-xl bg-ink-100;
+    background-image: linear-gradient(90deg, #ece8de 0px, #f6f3ec 40px, #ece8de 80px);
+    background-size: 400px 100%;
+    @apply animate-shimmer;
+  }
+
+  .kx-rail-link {
+    @apply relative flex h-11 w-11 items-center justify-center rounded-full text-ink-400 transition hover:text-ink-900;
+  }
+
+  .kx-rail-link-active {
+    @apply bg-coral-500 text-white hover:text-white;
+  }
+
+  .kx-table {
+    @apply w-full text-left text-xs;
+  }
+
+  .kx-table thead th {
+    @apply border-b border-ink-100 px-4 py-3 text-[10px] font-semibold uppercase tracking-label text-ink-400;
+  }
+
+  .kx-table tbody td {
+    @apply border-b border-ink-50 px-4 py-3 align-middle;
+  }
+
+  .kx-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@layer utilities {
+  .kx-safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.35rem);
+  }
+
+  .kx-snap-x {
+    scroll-snap-type: x mandatory;
+  }
+
+  .kx-snap-start {
+    scroll-snap-align: start;
+  }
+}

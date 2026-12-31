@@ -1732,6 +1732,7 @@ export const notes = [
 export const bundles = [
   {
     key: "bundle-sem4",
+    isFullSemester: true,
     title: "BCA Sem 4 Complete Book Set",
     description:
       "DBMS, Operating Systems and Web Technologies together. Everything you need for Sem 4 in one pickup.",
@@ -1866,3 +1867,8 @@ export const wishlists = {
   rutvi: ["ai-russell", "mobile-android"],
   jay: ["dbms-korth"]
 };
+
+// Hindi comics, Hindi novels and Marvel comics live in their own module.
+import { extraBooks } from "./catalogue-extra.js";
+
+books.push(...extraBooks);

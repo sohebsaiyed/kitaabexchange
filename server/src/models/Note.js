@@ -5,7 +5,10 @@ const noteSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 160 },
     subject: { type: String, required: true, trim: true, maxlength: 80 },
+    subjectCode: { type: String, default: "", trim: true, maxlength: 24 },
+    university: { type: String, default: "", trim: true, maxlength: 80 },
     semester: { type: Number, required: true, min: 1, max: 8 },
+    stream: { type: String, default: "Common / First Year" },
     branch: { type: String, required: true, enum: BRANCHES },
     type: { type: String, enum: NOTE_TYPES, default: "notes", index: true },
     description: { type: String, default: "", maxlength: 800 },

@@ -14,6 +14,9 @@ import bookRoutes from "./routes/books.js";
 import noteRoutes from "./routes/notes.js";
 import bundleRoutes from "./routes/bundles.js";
 import chatRoutes from "./routes/chats.js";
+import offerRoutes from "./routes/offers.js";
+import requestRoutes from "./routes/requests.js";
+import notificationRoutes from "./routes/notifications.js";
 import reportRoutes from "./routes/reports.js";
 import adminRoutes from "./routes/admin.js";
 import publicRoutes from "./routes/public.js";
@@ -76,6 +79,9 @@ export function createApp() {
   app.use("/api/notes", noteRoutes);
   app.use("/api/bundles", bundleRoutes);
   app.use("/api/chats", chatRoutes);
+  app.use("/api/offers", offerRoutes);
+  app.use("/api/requests", requestRoutes);
+  app.use("/api/notifications", notificationRoutes);
   app.use("/api/reports", reportRoutes);
   app.use("/api/admin", adminRoutes);
 

@@ -8,10 +8,14 @@ import { User } from "../models/User.js";
 import { Book } from "../models/Book.js";
 import { Note } from "../models/Note.js";
 import { Bundle } from "../models/Bundle.js";
+import { Offer } from "../models/Offer.js";
+import { BookRequest } from "../models/BookRequest.js";
+import { Notification } from "../models/Notification.js";
 import { ChatThread } from "../models/ChatThread.js";
 import { Message } from "../models/Message.js";
 import { Report } from "../models/Report.js";
 import { colleges, users, books, notes, bundles, threads, reports, wishlists } from "./data.js";
+import { bookEnrichment } from "./enrich.js";
 import { noteDocument } from "./pdf.js";
 import { clearPdfs, storePdfBuffer } from "../services/pdfStore.js";
 
@@ -33,6 +37,9 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
       Book.deleteMany({}),
       Note.deleteMany({}),
       Bundle.deleteMany({}),
+      Offer.deleteMany({}),
+      BookRequest.deleteMany({}),
+      Notification.deleteMany({}),
       ChatThread.deleteMany({}),
       Message.deleteMany({}),
       Report.deleteMany({}),
@@ -84,6 +91,9 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
     Book.deleteMany({}),
     Note.deleteMany({}),
     Bundle.deleteMany({}),
+    Offer.deleteMany({}),
+    BookRequest.deleteMany({}),
+    Notification.deleteMany({}),
     Report.deleteMany({}),
     ChatThread.deleteMany({}),
     Message.deleteMany({})
@@ -92,19 +102,33 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
   const bookDocs = books.map((entry) => {
     const seller = userMap.get(entry.sellerKey);
     const college = collegeMap.get(users.find((u) => u.key === entry.sellerKey).collegeKey);
+    const extra = bookEnrichment[entry.key] || {};
     return {
       title: entry.title,
       author: entry.author,
       subject: entry.subject,
-      category: entry.category || "academic",
+      subjectCode: extra.subjectCode || "",
+      university: extra.university || college.university || "VNSGU",
+      category: extra.category || entry.category || "academic",
       genre: entry.genre || null,
+      language: extra.language || entry.language || "English",
+      stream: extra.stream || "Common / First Year",
       semester: entry.semester,
-      branch: entry.branch,
+      branch: extra.branch || "General / Common",
       condition: entry.condition,
+      conditionScore: extra.conditionScore ?? 3,
+      penMarks: extra.penMarks || "none",
+      highlighterMarks: extra.highlighterMarks || "none",
+      tornPages: Boolean(extra.tornPages),
+      missingPages: Boolean(extra.missingPages),
+      isFree: Boolean(extra.isFree),
+      freeNote: extra.freeNote || "",
+      coverUrl: extra.coverUrl || "",
+      pickupPoint: extra.pickupPoint || "",
       edition: entry.edition,
       publisher: entry.publisher,
       mrp: entry.mrp,
-      price: entry.price,
+      price: extra.isFree ? 0 : extra.price ?? entry.price,
       description: entry.description,
       highlights: entry.highlights || [],
       coverColor: entry.coverColor,
@@ -184,6 +208,8 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
       semester: bundleBooks[0].semester,
       branch: bundleBooks[0].branch,
       books: bundleBooks.map((b) => b._id),
+      stream: bundleBooks[0].stream,
+      isFullSemester: Boolean(entry.isFullSemester),
       price: entry.price,
       status: "available",
       views: 20 + Math.floor(Math.random() * 60),
@@ -257,6 +283,140 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
     await user.save({ validateBeforeSave: false });
   }
 
+  // --- offers, wanted-book requests and the alerts they produce ------------
+  const offerSeeds = [
+    {
+      bookKey: "java-complete",
+      buyerKey: "devansh",
+      amount: 180,
+      message: "Sir/madam, 180 chalega? I can pick it up from the canteen today.",
+      status: "pending"
+    },
+    {
+      bookKey: "dbms-korth",
+      buyerKey: "nidhi",
+      amount: 300,
+      message: "I am in your sem 4 batch. 300 de dunga, book kal hi chahiye.",
+      status: "countered",
+      counterAmount: 340
+    }
+  ];
+  const createdOffers = [];
+  for (const entry of offerSeeds) {
+    const book = bookMap.get(entry.bookKey);
+    const buyer = userMap.get(entry.buyerKey);
+    const thread = await ChatThread.create({
+      book: book._id,
+      buyer: buyer._id,
+      seller: book.seller,
+      lastMessage: `Offer: ₹${entry.amount}`,
+      lastMessageAt: minutesAgo(90),
+      unread: {}
+    });
+    thread.unread.set(String(book.seller), 1);
+    await thread.save();
+    await Message.create({
+      thread: thread._id,
+      sender: buyer._id,
+      text: `Offer: ₹${entry.amount} — ${entry.message}`,
+      kind: "system",
+      readBy: [buyer._id],
+      createdAt: minutesAgo(90)
+    });
+    const offer = await Offer.create({
+      book: book._id,
+      buyer: buyer._id,
+      seller: book.seller,
+      amount: entry.amount,
+      message: entry.message,
+      status: entry.status,
+      counterAmount: entry.counterAmount || null,
+      thread: thread._id,
+      respondedAt: entry.status === "countered" ? minutesAgo(60) : null
+    });
+    createdOffers.push(offer);
+    await Book.updateOne(
+      { _id: book._id },
+      { $set: { offerCount: 1, lowestOffer: entry.amount } }
+    );
+    await Notification.create({
+      user: book.seller,
+      type: "offer",
+      title: `${buyer.name} offered ₹${entry.amount}`,
+      body: `${book.title} — open the chat to accept, counter or decline.`,
+      book: book._id,
+      offer: offer._id,
+      read: false,
+      createdAt: minutesAgo(88)
+    });
+  }
+
+  const requestSeeds = [
+    {
+      requesterKey: "devansh",
+      title: "Artificial Intelligence: A Modern Approach",
+      author: "Russell and Norvig",
+      subject: "Artificial Intelligence",
+      subjectCode: "CA-601",
+      stream: "BCA",
+      branch: "Computer Science",
+      semester: 6,
+      maxPrice: 400,
+      note: "Sem 6 elective. Anyone done with it after the exam, please keep it for me."
+    },
+    {
+      requesterKey: "krisha",
+      title: "Chacha Chaudhary any digest",
+      author: "Pran",
+      subject: "Comics",
+      stream: "BCA",
+      branch: "Computer Science",
+      semester: 2,
+      language: "Hindi",
+      maxPrice: 60,
+      note: "Building a Hindi comics shelf. Any Chacha Chaudhary digest is fine."
+    },
+    {
+      requesterKey: "nidhi",
+      title: "Cloud Computing: Principles and Paradigms",
+      author: "Rajkumar Buyya",
+      subject: "Cloud Computing",
+      subjectCode: "CA-502",
+      stream: "BCA",
+      branch: "Computer Science",
+      semester: 5,
+      maxPrice: 350,
+      note: "Need it before the internal exam next week."
+    }
+  ];
+  const createdRequests = [];
+  for (const entry of requestSeeds) {
+    const requester = userMap.get(entry.requesterKey);
+    const request = await BookRequest.create({
+      ...entry,
+      requester: requester._id,
+      college: requester.college,
+      language: entry.language || "English",
+      matchCount: 1,
+      lastMatchedAt: daysAgo(1),
+      createdAt: daysAgo(3)
+    });
+    createdRequests.push(request);
+  }
+
+  // One alert so the notification bell is not empty on a fresh database.
+  await Notification.create({
+    user: userMap.get("devansh")._id,
+    type: "wish-match",
+    title: "Artificial Intelligence: A Modern Approach is now listed",
+    body: "A copy for ₹420 matches your request. It is in the Sem 6 shelf.",
+    book: bookMap.get("ai-russell")._id,
+    request: createdRequests[0]._id,
+    read: false,
+    createdAt: daysAgo(1)
+  });
+  log(`Offers ready: ${createdOffers.length}, requests ready: ${createdRequests.length}`);
+
   const summary = {
     colleges: collegeMap.size,
     users: userMap.size,
@@ -265,7 +425,9 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
     bundles: insertedBundles.length,
     threads: threads.length,
     messages: messageCount,
-    reports: reports.length
+    reports: reports.length,
+    offers: createdOffers.length,
+    requests: createdRequests.length
   };
 
   if (!quiet) {
