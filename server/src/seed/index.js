@@ -338,14 +338,21 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
   for (const entry of offerSeeds) {
     const book = bookMap.get(entry.bookKey);
     const buyer = userMap.get(entry.buyerKey);
-    const thread = await ChatThread.create({
-      book: book._id,
-      buyer: buyer._id,
-      seller: book.seller,
-      lastMessage: `Offer: ₹${entry.amount}`,
-      lastMessageAt: minutesAgo(90),
-      unread: {}
-    });
+    // The same buyer and book can already have a seeded chat thread, and the
+    // unique (book, buyer, seller) index rejects a second one, so reuse it.
+    let thread = await ChatThread.findOne({ book: book._id, buyer: buyer._id, seller: book.seller });
+    if (!thread) {
+      thread = await ChatThread.create({
+        book: book._id,
+        buyer: buyer._id,
+        seller: book.seller,
+        lastMessage: `Offer: ₹${entry.amount}`,
+        lastMessageAt: minutesAgo(90),
+        unread: {}
+      });
+    }
+    thread.lastMessage = `Offer: ₹${entry.amount}`;
+    thread.lastMessageAt = minutesAgo(90);
     thread.unread.set(String(book.seller), 1);
     await thread.save();
     await Message.create({
