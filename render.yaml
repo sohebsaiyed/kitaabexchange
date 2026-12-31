@@ -13,7 +13,7 @@ services:
     plan: free
     region: singapore # India ke sabse kareeb Render region
     branch: main
-    buildCommand: npm install
+    buildCommand: npm install && npm --prefix client install --include=dev && npm --prefix client run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeployTrigger: commit
