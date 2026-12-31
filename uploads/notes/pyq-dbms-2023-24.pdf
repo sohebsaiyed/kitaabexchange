@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 870 >>
+stream
+BT /F1 20 Tf 56 780 Td (VNSGU BCA Sem 4 DBMS PYQ 2023 and 2024) Tj ET
+BT /F2 11 Tf 56 754 Td (Previous year question paper | DBMS | Semester 4 | BCA | Vivekanand College) Tj ET
+BT /F2 10.5 Tf 56 724 Td (Shared on KitaabExchange by Manav Patel. Free for every student of Vivekanand College.) Tj ET
+BT /F2 10.5 Tf 56 709 Td (If this file helped you, upload your own notes and keep the exchange going.) Tj ET
+BT /F1 12.5 Tf 56 680 Td (What this document covers) Tj ET
+BT /F2 10.5 Tf 66 660 Td (- 2023 and 2024 papers side by side) Tj ET
+BT /F2 10.5 Tf 66 645 Td (- Normalization question every year for 7 marks) Tj ET
+BT /F2 10.5 Tf 66 630 Td (- SQL query writing set with expected output) Tj ET
+BT /F2 10.5 Tf 66 615 Td (- Theory questions sorted by unit) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 1) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 803 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 1) Tj ET
+BT /F2 11 Tf 56 754 Td (DBMS | Semester 4 | Exam 2024) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- 2023 and 2024 papers side by side) Tj ET
+BT /F2 10.5 Tf 66 681 Td (- Normalization question every year for 7 marks) Tj ET
+BT /F2 10.5 Tf 66 666 Td (- SQL query writing set with expected output) Tj ET
+BT /F1 12.5 Tf 56 643 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 623 Td (Attempt the previous year questions from 2024 for this unit. Most papers repeat two long) Tj ET
+BT /F2 10.5 Tf 56 608 Td (questions from DBMS, so write short answers with a diagram wherever the question allows) Tj ET
+BT /F2 10.5 Tf 56 593 Td (it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 2) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 642 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 2) Tj ET
+BT /F2 11 Tf 56 754 Td (DBMS | Semester 4 | Exam 2024) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- Theory questions sorted by unit) Tj ET
+BT /F1 12.5 Tf 56 673 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 653 Td (Attempt the previous year questions from 2024 for this unit. Most papers repeat two long) Tj ET
+BT /F2 10.5 Tf 56 638 Td (questions from DBMS, so write short answers with a diagram wherever the question allows) Tj ET
+BT /F2 10.5 Tf 56 623 Td (it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 3) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000202 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000001329 00000 n 
+0000001465 00000 n 
+0000002319 00000 n 
+0000002456 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+3150
+%%EOF

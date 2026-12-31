@@ -1,0 +1,41 @@
+# Render Blueprint - KitaabExchange
+#
+# Ye file Render ko batati hai ki site kaise banani hai. Render dashboard me
+# "New > Blueprint" karke apna GitHub repo chunna hai, phir ye settings khud
+# bhar jaati hain. Free plan, card ki zaroorat nahi.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: kitaabexchange
+    runtime: node
+    plan: free
+    region: singapore # India ke sabse kareeb Render region
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Atlas connection string - Render ise deploy ke waqt poochhega,
+      # password repo me nahi jaata.
+      - key: MONGO_URI
+        sync: false
+      # Login tokens sign karne ke liye. Render khud ek random value bana deta hai.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Pehli baar site khulne pe database khud bhar jaayega (48 books, 17 PDF
+      # notes, 14 users). Ek baar bharne ke baad ise "false" kar sakte ho.
+      - key: AUTO_SEED
+        value: "true"
+      - key: REQUIRE_COLLEGE_VERIFICATION
+        value: "false"
+      - key: COLLEGE_EMAIL_DOMAINS
+        value: vivekanandcollege.ac.in,vnsgu.ac.in,ssagrawal.ac.in,bmc.ac.in,navyugcollege.ac.in,mtbarts.ac.in,ckpcet.ac.in
+      - key: MAX_UPLOAD_MB
+        value: "15"

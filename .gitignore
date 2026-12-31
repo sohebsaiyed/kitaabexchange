@@ -1,0 +1,9 @@
+# Ye sab GitHub par nahi jaana chahiye
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Server ke banaye hue temp files
+uploads/notes/*.tmp

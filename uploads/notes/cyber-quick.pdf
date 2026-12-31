@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 853 >>
+stream
+BT /F1 20 Tf 56 780 Td (Cyber Security and Cryptography Quick Revision) Tj ET
+BT /F2 11 Tf 56 754 Td (Study notes | Cyber Security | Semester 5 | BCA | Bhagwan Mahavir College) Tj ET
+BT /F2 10.5 Tf 56 724 Td (Shared on KitaabExchange by Yash Chauhan. Free for every student of Bhagwan Mahavir) Tj ET
+BT /F2 10.5 Tf 56 709 Td (College. If this file helped you, upload your own notes and keep the exchange going.) Tj ET
+BT /F1 12.5 Tf 56 680 Td (What this document covers) Tj ET
+BT /F2 10.5 Tf 66 660 Td (- DES, AES and RSA compared) Tj ET
+BT /F2 10.5 Tf 66 645 Td (- Digital signature and certificate flow) Tj ET
+BT /F2 10.5 Tf 66 630 Td (- Attack types table with examples) Tj ET
+BT /F2 10.5 Tf 66 615 Td (- Firewall and IDS one liners) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 1) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 802 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 1) Tj ET
+BT /F2 11 Tf 56 754 Td (Cyber Security | Semester 5) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- DES, AES and RSA compared) Tj ET
+BT /F2 10.5 Tf 66 681 Td (- Digital signature and certificate flow) Tj ET
+BT /F2 10.5 Tf 66 666 Td (- Attack types table with examples) Tj ET
+BT /F1 12.5 Tf 56 643 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 623 Td (Attempt the previous year questions from the last three exams for this unit. Most papers) Tj ET
+BT /F2 10.5 Tf 56 608 Td (repeat two long questions from Cyber Security, so write short answers with a diagram) Tj ET
+BT /F2 10.5 Tf 56 593 Td (wherever the question allows it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 2) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 662 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 2) Tj ET
+BT /F2 11 Tf 56 754 Td (Cyber Security | Semester 5) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- Firewall and IDS one liners) Tj ET
+BT /F1 12.5 Tf 56 673 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 653 Td (Attempt the previous year questions from the last three exams for this unit. Most papers) Tj ET
+BT /F2 10.5 Tf 56 638 Td (repeat two long questions from Cyber Security, so write short answers with a diagram) Tj ET
+BT /F2 10.5 Tf 56 623 Td (wherever the question allows it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 3) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000202 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000001312 00000 n 
+0000001448 00000 n 
+0000002301 00000 n 
+0000002438 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+3152
+%%EOF

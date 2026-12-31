@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1141 >>
+stream
+BT /F1 20 Tf 56 780 Td (Data Structures Complete Handwritten Notes \(Trees and Graphs\)) Tj ET
+BT /F2 11 Tf 56 754 Td (Study notes | Data Structures | Semester 3 | BCA | Vivekanand College) Tj ET
+BT /F2 10.5 Tf 56 724 Td (Shared on KitaabExchange by Riya Shah. Free for every student of Vivekanand College. If) Tj ET
+BT /F2 10.5 Tf 56 709 Td (this file helped you, upload your own notes and keep the exchange going.) Tj ET
+BT /F1 12.5 Tf 56 680 Td (What this document covers) Tj ET
+BT /F2 10.5 Tf 66 660 Td (- Tree terminology with a labelled example for each definition) Tj ET
+BT /F2 10.5 Tf 66 645 Td (- Binary search tree insertion and deletion traced on paper) Tj ET
+BT /F2 10.5 Tf 66 630 Td (- AVL rotations LL, RR, LR and RL with before and after diagrams) Tj ET
+BT /F2 10.5 Tf 66 615 Td (- BFS and DFS on the same graph for comparison) Tj ET
+BT /F2 10.5 Tf 66 600 Td (- Hashing collision resolution with a worked example) Tj ET
+BT /F2 10.5 Tf 66 585 Td (- Most repeated exam questions from the last four VNSGU papers) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 1) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 888 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 1) Tj ET
+BT /F2 11 Tf 56 754 Td (Data Structures | Semester 3) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- Tree terminology with a labelled example for each definition) Tj ET
+BT /F2 10.5 Tf 66 681 Td (- Binary search tree insertion and deletion traced on paper) Tj ET
+BT /F2 10.5 Tf 66 666 Td (- AVL rotations LL, RR, LR and RL with before and after diagrams) Tj ET
+BT /F1 12.5 Tf 56 643 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 623 Td (Attempt the previous year questions from the last three exams for this unit. Most papers) Tj ET
+BT /F2 10.5 Tf 56 608 Td (repeat two long questions from Data Structures, so write short answers with a diagram) Tj ET
+BT /F2 10.5 Tf 56 593 Td (wherever the question allows it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 2) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 863 >>
+stream
+BT /F1 20 Tf 56 780 Td (Unit 2) Tj ET
+BT /F2 11 Tf 56 754 Td (Data Structures | Semester 3) Tj ET
+BT /F1 12.5 Tf 56 716 Td (Key points) Tj ET
+BT /F2 10.5 Tf 66 696 Td (- BFS and DFS on the same graph for comparison) Tj ET
+BT /F2 10.5 Tf 66 681 Td (- Hashing collision resolution with a worked example) Tj ET
+BT /F2 10.5 Tf 66 666 Td (- Most repeated exam questions from the last four VNSGU papers) Tj ET
+BT /F1 12.5 Tf 56 643 Td (Practice) Tj ET
+BT /F2 10.5 Tf 56 623 Td (Attempt the previous year questions from the last three exams for this unit. Most papers) Tj ET
+BT /F2 10.5 Tf 56 608 Td (repeat two long questions from Data Structures, so write short answers with a diagram) Tj ET
+BT /F2 10.5 Tf 56 593 Td (wherever the question allows it.) Tj ET
+BT /F2 8.5 Tf 56 48 Td (KitaabExchange student notes | page 3) Tj ET
+0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000202 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000001601 00000 n 
+0000001737 00000 n 
+0000002676 00000 n 
+0000002813 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+3728
+%%EOF
