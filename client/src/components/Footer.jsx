@@ -29,9 +29,9 @@ export default function Footer() {
         <div>
           <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-coral-500 font-display text-[15px] text-white">
-              K
-            </span>
-            <span className="font-display text-[17px] tracking-tight text-ink-900">KitaabExchange</span>
+        S
+      </span>
+            <span className="font-display text-[17px] tracking-tight text-ink-900">ShelfShare</span>
           </Link>
           <p className="mt-4 max-w-xs text-[12px] leading-relaxed text-ink-500">
             A zero commission exchange for second hand books, novels and free study notes, built for college students
@@ -76,7 +76,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-ink-100">
         <div className="kx-shell flex flex-col items-center justify-between gap-2 py-5 text-[10.5px] uppercase tracking-[0.12em] text-ink-400 sm:flex-row">
-          <p>KitaabExchange · student project · VNSGU Surat</p>
+          <p>ShelfShare · student project · VNSGU Surat</p>
           <p>Zero commission · Made for BCA and degree students</p>
         </div>
       </div>

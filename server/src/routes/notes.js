@@ -10,7 +10,7 @@ import { optionalAuth, requireAuth } from "../middleware/auth.js";
 import { uploadPdf, notesDirectory } from "../middleware/upload.js";
 import { deletePdf, findPdf, openPdfStream, storePdfFile } from "../services/pdfStore.js";
 import { serializeNote } from "../utils/serialize.js";
-import { BRANCHES, NOTE_TYPES } from "../utils/constants.js";
+import { BRANCHES, NOTE_TYPES, normalizeStreamBranch } from "../utils/constants.js";
 import { config } from "../config.js";
 
 const router = Router();
@@ -69,7 +69,7 @@ router.post(
         title: z.string().trim().min(4, "Give the notes a clear title").max(160),
         subject: z.string().trim().min(2, "Subject is required").max(80),
         semester: z.coerce.number().int().min(1).max(8),
-        branch: z.enum(BRANCHES),
+        branch: z.string().trim().max(40),
         type: z.enum(NOTE_TYPES).optional().default("notes"),
         description: z.string().trim().max(800).optional().default(""),
         examYear: z.coerce.number().int().min(2000).max(2100).optional()
@@ -83,8 +83,11 @@ router.post(
       });
     }
 
+    const notePair = normalizeStreamBranch(parsed.data.branch);
     const note = await Note.create({
       ...parsed.data,
+      stream: notePair.stream,
+      branch: notePair.branch,
       fileName: req.file.originalname,
       fileSize: req.file.size,
       uploader: req.user._id,

@@ -41,7 +41,7 @@ export default function Login() {
     <div className="kx-shell pt-6">
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="hidden lg:block">
-          <p className="kx-eyebrow">KitaabExchange</p>
+          <p className="kx-eyebrow">ShelfShare</p>
           <h1 className="mt-3 font-display text-[42px] leading-[1.05] text-ink-900">
             Every semester,
             <br />

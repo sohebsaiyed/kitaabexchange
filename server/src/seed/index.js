@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import mongoose from "mongoose";
 import { config } from "../config.js";
+import { normalizeStreamBranch } from "../utils/constants.js";
 import { connectDatabase, disconnectDatabase } from "../db.js";
 import { College } from "../models/College.js";
 import { User } from "../models/User.js";
@@ -22,6 +23,25 @@ import { clearPdfs, storePdfBuffer } from "../services/pdfStore.js";
 const notesDir = config.uploadsDir;
 const daysAgo = (days) => new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60 * 1000);
+
+// Same subject codes the books use, so a note and its textbook line up.
+const SUBJECT_CODES = {
+  "Data Structures": "CA-201",
+  DBMS: "CA-401",
+  "Operating Systems": "CA-402",
+  "Java Programming": "CA-301",
+  "Computer Networks": "CA-501",
+  "Cloud Computing": "CA-502",
+  "Cyber Security": "CA-504",
+  "Discrete Mathematics": "CA-303",
+  "Web Technologies": "CA-403",
+  "Python Programming": "CA-404",
+  Mathematics: "CA-102",
+  "Artificial Intelligence": "CA-601",
+  "Financial Accounting": "CM-101",
+  Syllabus: "CA-SYL"
+};
+const extraSubjectCode = (subject) => SUBJECT_CODES[subject] || "";
 
 const countPages = (buffer) => (buffer.toString("latin1").match(/\/Type \/Page[^s]/g) || []).length;
 
@@ -170,13 +190,17 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
     // The PDF bytes go into MongoDB, not the server's disk: a free host wipes
     // its disk on every restart, which would leave every download broken.
     const fileId = await storePdfBuffer(buffer, { filename: fileName });
+    const notePair = normalizeStreamBranch(entry.branch);
     noteDocs.push({
       title: entry.title,
       subject: entry.subject,
+      subjectCode: extraSubjectCode(entry.subject),
+      university: college.university || "VNSGU",
+      stream: notePair.stream,
       category: entry.category || "academic",
       genre: entry.genre || null,
       semester: entry.semester,
-      branch: entry.branch,
+      branch: notePair.branch,
       type: entry.type,
       description: entry.description,
       examYear: entry.examYear || null,

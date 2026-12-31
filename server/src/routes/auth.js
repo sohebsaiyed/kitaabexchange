@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { User } from "../models/User.js";
+import { Notification } from "../models/Notification.js";
 import { College } from "../models/College.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { badRequest, unauthorized, notFound } from "../utils/ApiError.js";
@@ -177,6 +178,37 @@ router.post(
       delivered: mail.delivered,
       devLink: isProd ? undefined : mail.link
     });
+  })
+);
+
+/**
+ * Student ID verification: the second way onto campus, for students whose
+ * college does not give them an email address on the campus domain yet.
+ * The admin reviews the card and flips the badge.
+ */
+router.post(
+  "/student-id",
+  requireAuth,
+  validate(
+    z.object({
+      studentIdNumber: z.string().trim().min(4, "Enter the number printed on your ID card").max(40),
+      studentIdProof: z.string().trim().max(400).optional().default("")
+    })
+  ),
+  asyncHandler(async (req, res) => {
+    if (req.user.studentIdVerified) throw badRequest("Your student ID is already verified");
+    req.user.studentIdNumber = req.body.studentIdNumber;
+    req.user.studentIdProof = req.body.studentIdProof || "";
+    req.user.studentIdStatus = "pending";
+    req.user.studentIdNote = "";
+    await req.user.save({ validateBeforeSave: false });
+    await Notification.create({
+      user: req.user._id,
+      type: "verification",
+      title: "Student ID sent for review",
+      body: "The campus admin checks it within a day. Your badge appears once it is approved."
+    });
+    res.json({ user: req.user.toPublic(), message: "Sent for review" });
   })
 );
 

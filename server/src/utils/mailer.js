@@ -7,11 +7,11 @@ import { config, isProd } from "../config.js";
  */
 export async function sendVerificationEmail({ to, name, token }) {
   const link = `${config.clientOrigins[0]}/verify-email?token=${token}`;
-  const subject = "Verify your KitaabExchange campus email";
+  const subject = "Verify your ShelfShare campus email";
   const body = [
     `Hi ${name},`,
     "",
-    "Confirm your college email to unlock selling books and uploading notes on KitaabExchange.",
+    "Confirm your college email to unlock selling books and uploading notes on ShelfShare.",
     "",
     link,
     "",
@@ -20,7 +20,7 @@ export async function sendVerificationEmail({ to, name, token }) {
   ].join("\n");
 
   if (!config.smtp.host) {
-    console.log("\n--- KitaabExchange verification mail (console transport) ---");
+    console.log("\n--- ShelfShare verification mail (console transport) ---");
     console.log(`To: ${to}`);
     console.log(`Subject: ${subject}`);
     console.log(body);

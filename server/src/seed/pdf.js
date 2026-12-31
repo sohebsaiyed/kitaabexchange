@@ -57,7 +57,7 @@ const pageContent = ({ heading, subheading, body, pageNumber }) => {
     }
     if (y < 80) break;
   }
-  parts.push(`BT /F2 8.5 Tf 56 48 Td (${escape(`KitaabExchange student notes | page ${pageNumber}`)}) Tj ET`);
+  parts.push(`BT /F2 8.5 Tf 56 48 Td (${escape(`ShelfShare student notes | page ${pageNumber}`)}) Tj ET`);
   parts.push("0.85 0.85 0.9 RG 0.8 w 56 60 m 539 60 l S");
   return parts.join("\n");
 };
@@ -122,7 +122,7 @@ export function noteDocument({ title, subject, semester, branch, uploader, colle
     heading: title,
     subheading: `${label} | ${subject} | Semester ${semester} | ${branch} | ${college}`,
     body: [
-      { type: "p", text: `Shared on KitaabExchange by ${uploader}. Free for every student of ${college}. If this file helped you, upload your own notes and keep the exchange going.` },
+      { type: "p", text: `Shared on ShelfShare by ${uploader}. Free for every student of ${college}. If this file helped you, upload your own notes and keep the exchange going.` },
       { type: "h", text: "What this document covers" },
       ...(bullets || []).slice(0, 6).map((text) => ({ type: "li", text }))
     ]

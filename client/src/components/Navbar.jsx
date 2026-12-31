@@ -43,12 +43,12 @@ const railItems = [
 
 function Brand({ compact = false }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="KitaabExchange home">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="ShelfShare home">
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-coral-500 font-display text-[17px] leading-none text-white">
-        K
+        S
       </span>
       {!compact ? (
-        <span className="font-display text-[18px] tracking-tight text-ink-900">KitaabExchange</span>
+        <span className="font-display text-[18px] tracking-tight text-ink-900">ShelfShare</span>
       ) : null}
     </Link>
   );

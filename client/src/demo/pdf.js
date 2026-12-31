@@ -40,7 +40,7 @@ export function buildNotePdf({ title, subtitle, lines = [] }) {
     });
     y -= 6;
   });
-  body.push(`BT /F2 8.5 Tf 56 48 Td (${escape("KitaabExchange demo download")}) Tj ET`);
+  body.push(`BT /F2 8.5 Tf 56 48 Td (${escape("ShelfShare demo download")}) Tj ET`);
 
   const stream = body.join("\n");
   const objects = [

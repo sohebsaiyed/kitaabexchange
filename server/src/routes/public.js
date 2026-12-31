@@ -5,6 +5,18 @@ import { User } from "../models/User.js";
 import { College } from "../models/College.js";
 import { Bundle } from "../models/Bundle.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import {
+  BRANCHES,
+  BOOK_CATEGORIES,
+  CATEGORY_LABELS,
+  CONDITIONS,
+  LANGUAGES,
+  NOTE_TYPES,
+  NOTE_TYPE_LABELS,
+  PICKUP_POINTS,
+  STREAMS,
+  STREAM_BRANCHES
+} from "../utils/constants.js";
 
 const router = Router();
 
@@ -33,6 +45,31 @@ router.get(
       savingsTotal,
       avgSavings: totals.count ? Math.round(savingsTotal / totals.count) : 0,
       cities: ["Surat"]
+    });
+  })
+);
+
+/** Everything a form needs in one call: streams, branches, categories, pickup points. */
+router.get(
+  "/meta",
+  asyncHandler(async (_req, res) => {
+    const [byCategory, byLanguage] = await Promise.all([
+      Book.aggregate([{ $match: { status: "available" } }, { $group: { _id: "$category", count: { $sum: 1 } } }]),
+      Book.aggregate([{ $match: { status: "available" } }, { $group: { _id: "$language", count: { $sum: 1 } } }])
+    ]);
+    const counts = Object.fromEntries(byCategory.map((row) => [row._id, row.count]));
+    res.json({
+      streams: STREAMS,
+      branches: BRANCHES,
+      streamBranches: STREAM_BRANCHES,
+      categories: BOOK_CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value], count: counts[value] || 0 })),
+      languages: LANGUAGES.map((value) => ({
+        value,
+        count: (byLanguage.find((row) => row._id === value) || {}).count || 0
+      })),
+      pickupPoints: PICKUP_POINTS,
+      conditions: CONDITIONS,
+      noteTypes: NOTE_TYPES.map((value) => ({ value, label: NOTE_TYPE_LABELS[value] }))
     });
   })
 );
