@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#F5F2EA",
-        shell: "#FBFAF6",
+        paper: "#F7F5EF",
+        shell: "#FFFFFF",
         sand: "#EFEAE0",
         ink: {
           50: "#F4F2ED",
@@ -20,17 +20,19 @@ export default {
           900: "#1C1B18",
           950: "#121110"
         },
+        // One red accent, as in the reference: the rail's active pill, the
+        // small "off" tags and the hover state. Everything else stays ink.
         coral: {
-          50: "#FDF1EF",
-          100: "#FBDDDA",
-          200: "#F6BFBB",
-          300: "#EF9B97",
-          400: "#E87C79",
-          500: "#E0686A",
-          600: "#C6504F",
-          700: "#A33D3D",
-          800: "#7C2E2E",
-          900: "#5A2222"
+          50: "#FDF2F1",
+          100: "#FBDEDC",
+          200: "#F5BEBA",
+          300: "#EE9791",
+          400: "#E5706A",
+          500: "#D2453D",
+          600: "#B93932",
+          700: "#952D28",
+          800: "#71231F",
+          900: "#4E1815"
         },
         sage: {
           50: "#F0F4EC",
@@ -49,15 +51,15 @@ export default {
         serif: ["Playfair Display", "Georgia", "serif"]
       },
       borderRadius: {
-        card: "20px",
+        card: "18px",
         panel: "26px",
-        cover: "7px"
+        cover: "4px"
       },
       boxShadow: {
         soft: "0 1px 2px rgba(28, 27, 24, 0.04)",
-        card: "0 22px 44px -34px rgba(28, 27, 24, 0.45)",
-        cover: "0 18px 28px -16px rgba(28, 27, 24, 0.5)",
-        pop: "0 30px 70px -40px rgba(28, 27, 24, 0.55)"
+        card: "0 24px 48px -36px rgba(28, 27, 24, 0.45)",
+        cover: "0 26px 38px -20px rgba(28, 27, 24, 0.55)",
+        pop: "0 34px 70px -40px rgba(28, 27, 24, 0.55)"
       },
       letterSpacing: {
         label: "0.14em"
