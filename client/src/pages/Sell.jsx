@@ -6,7 +6,19 @@ import { AlertCircle, Check, Info } from "lucide-react";
 import BookCover from "../components/BookCover.jsx";
 import Field from "../components/Field.jsx";
 import { api } from "../api/index.js";
-import { BRANCHES, CATEGORIES, CONDITIONS, COVER_KEYS, COVER_TONES, GENRES, SEMESTERS } from "../lib/constants.js";
+import {
+  CATEGORIES,
+  CONDITIONS,
+  COVER_KEYS,
+  COVER_TONES,
+  GENRES,
+  LANGUAGES,
+  MARK_LEVELS,
+  PICKUP_POINTS,
+  SEMESTERS,
+  STREAMS,
+  STREAM_BRANCHES
+} from "../lib/constants.js";
 import { inr, percent } from "../lib/format.js";
 import { pushToast } from "../app/uiSlice.js";
 import { selectUser } from "../app/authSlice.js";
@@ -18,8 +30,18 @@ const emptyForm = {
   subject: "",
   genre: "Fiction",
   semester: 3,
-  branch: "BCA",
+  stream: "BCA",
+  branch: "Computer Science",
+  subjectCode: "",
+  university: "VNSGU",
+  language: "English",
   condition: "Good",
+  penMarks: "none",
+  highlighterMarks: "none",
+  tornPages: false,
+  isFree: false,
+  freeNote: "",
+  pickupPoint: "Central Library",
   edition: "",
   publisher: "",
   mrp: "",
@@ -37,10 +59,21 @@ export default function Sell() {
   const user = useSelector(selectUser);
   const [form, setForm] = useState({
     ...emptyForm,
-    branch: user?.branch || "BCA",
+    stream: STREAMS.includes(user?.stream) ? user.stream : "BCA",
     semester: user?.semester || 3
   });
   const [errors, setErrors] = useState({});
+
+  const setBool = (key) => (event) => {
+    const value = event.target.checked;
+    setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const setStream = (event) => {
+    const stream = event.target.value;
+    const branches = STREAM_BRANCHES[stream] || ["General / Common"];
+    setForm((current) => ({ ...current, stream, branch: branches[0] }));
+  };
 
   const set = (key) => (event) => {
     const value = event.target.value;
@@ -88,9 +121,11 @@ export default function Sell() {
     if (!isGeneral && !form.subject.trim()) nextErrors.subject = "Subject helps students find it";
     if (isGeneral && !form.genre) nextErrors.genre = "Pick a genre";
     if (!form.mrp) nextErrors.mrp = "Enter the printed price";
-    if (!form.price) nextErrors.price = "Enter your selling price";
-    if (Number(form.price) >= Number(form.mrp) && form.mrp) {
-      nextErrors.price = "Selling price must be lower than MRP";
+    if (!form.isFree) {
+      if (!form.price) nextErrors.price = "Enter your selling price";
+      if (Number(form.price) >= Number(form.mrp) && form.mrp) {
+        nextErrors.price = "Selling price must be lower than MRP";
+      }
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
@@ -101,9 +136,19 @@ export default function Sell() {
       genre: isGeneral ? form.genre : null,
       subject: isGeneral ? form.genre : form.subject,
       semester: isGeneral ? 1 : Number(form.semester),
-      branch: isGeneral ? "Common / First Year" : form.branch,
+      stream: isGeneral ? "Common / First Year" : form.stream,
+      branch: isGeneral ? "General / Common" : form.branch,
+      subjectCode: isGeneral ? "" : form.subjectCode,
+      university: form.university,
+      language: form.language,
+      penMarks: form.penMarks,
+      highlighterMarks: form.highlighterMarks,
+      tornPages: form.tornPages,
+      isFree: form.isFree,
+      freeNote: form.isFree ? form.freeNote : "",
+      pickupPoint: form.pickupPoint,
       mrp: Number(form.mrp),
-      price: Number(form.price),
+      price: form.isFree ? 0 : Number(form.price),
       highlights: form.highlights
         .split(",")
         .map((item) => item.trim())
@@ -210,11 +255,41 @@ export default function Sell() {
                   </select>
                 </Field>
 
-                <Field label="Course / branch" htmlFor="branch">
+                <Field label="Stream / department" htmlFor="stream">
+                  <select id="stream" className="kx-input" value={form.stream} onChange={setStream}>
+                    {STREAMS.map((stream) => (
+                      <option key={stream} value={stream}>
+                        {stream}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field label="Branch" htmlFor="branch">
                   <select id="branch" className="kx-input" value={form.branch} onChange={set("branch")}>
-                    {BRANCHES.map((branch) => (
+                    {(STREAM_BRANCHES[form.stream] || ["General / Common"]).map((branch) => (
                       <option key={branch} value={branch}>
                         {branch}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field label="Subject code" htmlFor="subjectCode" hint="From your syllabus">
+                  <input
+                    id="subjectCode"
+                    className="kx-input"
+                    value={form.subjectCode}
+                    onChange={set("subjectCode")}
+                    placeholder="CA-401"
+                  />
+                </Field>
+
+                <Field label="University" htmlFor="university">
+                  <select id="university" className="kx-input" value={form.university} onChange={set("university")}>
+                    {["VNSGU", "GTU", "Other"].map((university) => (
+                      <option key={university} value={university}>
+                        {university}
                       </option>
                     ))}
                   </select>
@@ -232,6 +307,55 @@ export default function Sell() {
               </select>
             </Field>
 
+            <Field label="Language" htmlFor="language">
+              <select id="language" className="kx-input" value={form.language} onChange={set("language")}>
+                {LANGUAGES.map((language) => (
+                  <option key={language} value={language}>
+                    {language}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="Pen or pencil marks" htmlFor="penMarks">
+              <select id="penMarks" className="kx-input" value={form.penMarks} onChange={set("penMarks")}>
+                {MARK_LEVELS.map((level) => (
+                  <option key={level.value} value={level.value}>
+                    {level.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="Highlighter marks" htmlFor="highlighterMarks">
+              <select
+                id="highlighterMarks"
+                className="kx-input"
+                value={form.highlighterMarks}
+                onChange={set("highlighterMarks")}
+              >
+                {MARK_LEVELS.map((level) => (
+                  <option key={level.value} value={level.value}>
+                    {level.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+
+            <Field label="Torn pages" htmlFor="tornPages">
+              <select
+                id="tornPages"
+                className="kx-input"
+                value={form.tornPages ? "yes" : "no"}
+                onChange={(event) =>
+                  setForm((current) => ({ ...current, tornPages: event.target.value === "yes" }))
+                }
+              >
+                <option value="no">No torn pages</option>
+                <option value="yes">Some pages torn</option>
+              </select>
+            </Field>
+
             <Field label="Edition" htmlFor="edition" hint="Optional">
               <input id="edition" className="kx-input" value={form.edition} onChange={set("edition")} placeholder="6th edition" />
             </Field>
@@ -246,6 +370,33 @@ export default function Sell() {
               />
             </Field>
 
+            <Field label="Giving it away?" htmlFor="isFree" className="sm:col-span-2" hint="Free or donate listings skip the price.">
+              <label className="flex items-center gap-2.5 rounded-xl border border-ink-200 px-3 py-2.5">
+                <input
+                  id="isFree"
+                  type="checkbox"
+                  className="h-4 w-4 accent-coral-500"
+                  checked={form.isFree}
+                  onChange={setBool("isFree")}
+                />
+                <span className="text-[12.5px] text-ink-700">
+                  List it as free / donate instead of selling it
+                </span>
+              </label>
+            </Field>
+
+            {form.isFree ? (
+              <Field label="Note for the taker" htmlFor="freeNote" className="sm:col-span-2" hint="Optional">
+                <input
+                  id="freeNote"
+                  className="kx-input"
+                  value={form.freeNote}
+                  onChange={set("freeNote")}
+                  placeholder="Free for a first year student, collect it from the canteen."
+                />
+              </Field>
+            ) : null}
+
             <Field label="Original MRP (₹)" error={errors.mrp} htmlFor="mrp">
               <input
                 id="mrp"
@@ -258,6 +409,7 @@ export default function Sell() {
               />
             </Field>
 
+            {form.isFree ? null : (
             <Field label="Your price (₹)" error={errors.price} htmlFor="price">
               <input
                 id="price"
@@ -269,15 +421,16 @@ export default function Sell() {
                 placeholder="380"
               />
             </Field>
+            )}
 
-            <Field label="Pickup point" htmlFor="pickup" className="sm:col-span-2" hint="Where should the buyer meet you?">
-              <input
-                id="pickup"
-                className="kx-input"
-                value={form.pickupSpot}
-                onChange={set("pickupSpot")}
-                placeholder="Library reading room, Vivekanand College"
-              />
+            <Field label="Campus pickup point" htmlFor="pickupPoint" className="sm:col-span-2" hint="Where should the buyer meet you?">
+              <select id="pickupPoint" className="kx-input" value={form.pickupPoint} onChange={set("pickupPoint")}>
+                {PICKUP_POINTS.map((point) => (
+                  <option key={point} value={point}>
+                    {point}
+                  </option>
+                ))}
+              </select>
             </Field>
 
             <Field
