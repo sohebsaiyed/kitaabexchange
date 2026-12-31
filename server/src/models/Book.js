@@ -74,7 +74,14 @@ bookSchema.virtual("discountPercent").get(function discountPercent() {
   return Math.round(((this.mrp - this.price) / this.mrp) * 100);
 });
 
-bookSchema.index({ title: "text", author: "text", subject: "text", description: "text", subjectCode: "text" });
+// MongoDB reads a document field named "language" as a per-document text-index
+// language override, and rejects values it does not support (Hindi among them),
+// which made seeding a Hindi listing fail. Point the override at a field we
+// never set so the index keeps its default language for every document.
+bookSchema.index(
+  { title: "text", author: "text", subject: "text", description: "text", subjectCode: "text" },
+  { language_override: "textLanguage" }
+);
 bookSchema.index({ status: 1, semester: 1, branch: 1, createdAt: -1 });
 bookSchema.index({ status: 1, category: 1, language: 1, createdAt: -1 });
 bookSchema.index({ status: 1, stream: 1, branch: 1, semester: 1 });

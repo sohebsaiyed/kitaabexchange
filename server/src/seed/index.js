@@ -67,6 +67,10 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
       College.deleteMany({})
     ]);
     await clearPdfs();
+    // Rebuild indexes as well. An index left over from an older schema (the text
+    // index that used to treat the language field as an override, say) would keep
+    // rejecting Hindi listings even after the data is reloaded.
+    await Promise.all([Book.syncIndexes(), Note.syncIndexes()]);
   }
 
   const collegeMap = new Map();
@@ -468,13 +472,22 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
 }
 
 export async function autoSeedIfEmpty() {
-  const [collegeCount, bookCount] = await Promise.all([
+  const [collegeCount, bookCount, noteCount] = await Promise.all([
     College.estimatedDocumentCount(),
-    Book.estimatedDocumentCount()
+    Book.estimatedDocumentCount(),
+    Note.estimatedDocumentCount()
   ]);
   if (collegeCount === 0 && bookCount === 0) {
     console.log("[seed] empty database detected, loading the pilot catalogue");
     await runSeed({ quiet: true });
+    return;
+  }
+  // A seed that dies partway (for example on a bad listing) leaves books behind
+  // with no notes or bundles, and the check above would then never run again.
+  // Treat that half-loaded catalogue as broken and rebuild it.
+  if (bookCount > 0 && noteCount === 0) {
+    console.log("[seed] half-loaded catalogue detected, rebuilding it from scratch");
+    await runSeed({ reset: true, quiet: true });
   }
 }
 
