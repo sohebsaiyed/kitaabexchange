@@ -16,6 +16,7 @@ import {
   Home,
   Layers,
   Bookmark
+  Bell,
 } from "lucide-react";
 import Avatar from "./Avatar.jsx";
 import SearchBar from "./SearchBar.jsx";
@@ -63,6 +64,18 @@ function useChatBadge() {
     refetchInterval: 45000
   });
   return chats.data?.unreadTotal || 0;
+}
+
+/** Unread alerts: a book a student asked for is now listed, or an offer moved. */
+function useAlertBadge() {
+  const isAuthed = useSelector(selectIsAuthed);
+  const alerts = useQuery({
+    queryKey: ["notifications", "badge"],
+    queryFn: api.notifications,
+    enabled: isAuthed,
+    refetchInterval: 60000
+  });
+  return alerts.data?.unread || 0;
 }
 
 export function SideRail() {
@@ -202,6 +215,7 @@ export default function Navbar() {
   const user = useSelector(selectUser);
   const isAuthed = useSelector(selectIsAuthed);
   const unread = useChatBadge();
+  const alerts = useAlertBadge();
   const [query, setQuery] = useState("");
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -310,6 +324,19 @@ export default function Navbar() {
           >
             {searchOpen ? <X size={19} strokeWidth={1.7} /> : <Search size={19} strokeWidth={1.7} />}
           </button>
+
+          <Link
+            to="/wishlist"
+            className="relative hidden rounded-full p-2.5 text-ink-500 transition hover:bg-ink-50 hover:text-ink-900 sm:block"
+            aria-label="Alerts"
+          >
+            <Bell size={19} strokeWidth={1.7} />
+            {alerts ? (
+              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral-500 px-1 text-[9px] font-semibold text-white">
+                {alerts}
+              </span>
+            ) : null}
+          </Link>
 
           <Link
             to="/wishlist"
