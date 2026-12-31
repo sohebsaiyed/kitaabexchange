@@ -142,7 +142,8 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
       genre: entry.genre || null,
       language: extra.language || entry.language || "English",
       stream: extra.stream || "Common / First Year",
-      semester: entry.semester,
+      // Only textbooks belong to a semester; a novel or a comic must not show one.
+      semester: (extra.category || entry.category || "academic") === "academic" ? entry.semester : null,
       branch: extra.branch || "General / Common",
       condition: entry.condition,
       conditionScore: extra.conditionScore ?? 3,

@@ -7,6 +7,7 @@ import { Report } from "../models/Report.js";
 import { ChatThread } from "../models/ChatThread.js";
 import { Message } from "../models/Message.js";
 import { College } from "../models/College.js";
+import { Notification } from "../models/Notification.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { badRequest, notFound } from "../utils/ApiError.js";
 import { requireAuth, requireAdmin } from "../middleware/auth.js";
@@ -274,6 +275,64 @@ router.get(
         students: map.get(String(c._id)) || 0
       }))
     });
+  })
+);
+
+/** Student ID cards waiting for a human look. */
+router.get(
+  "/student-ids",
+  asyncHandler(async (req, res) => {
+    const status = req.query.status || "pending";
+    const filter = status === "all" ? { studentIdStatus: { $ne: "none" } } : { studentIdStatus: status };
+    const users = await User.find(filter)
+      .sort({ updatedAt: -1 })
+      .limit(60)
+      .populate("college", "shortName");
+    res.json({
+      items: users.map((user) => ({
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        college: user.college?.shortName || "",
+        stream: user.stream,
+        branch: user.branch,
+        studentIdNumber: user.studentIdNumber,
+        studentIdProof: user.studentIdProof,
+        studentIdStatus: user.studentIdStatus,
+        studentIdVerified: user.studentIdVerified,
+        studentIdNote: user.studentIdNote,
+        submittedAt: user.updatedAt
+      }))
+    });
+  })
+);
+
+/** Approve or reject a student ID, and tell the student either way. */
+router.patch(
+  "/users/:id/student-id",
+  asyncHandler(async (req, res) => {
+    const action = req.body?.action;
+    if (!["verify", "reject"].includes(action)) throw badRequest("Send action: verify or reject");
+    const user = await User.findById(req.params.id).populate("college", "shortName");
+    if (!user) throw notFound("Student not found");
+    if (user.studentIdStatus !== "pending") throw badRequest("This card is not waiting for review");
+
+    user.studentIdVerified = action === "verify";
+    user.studentIdStatus = action === "verify" ? "verified" : "rejected";
+    user.studentIdNote = String(req.body?.note || "").slice(0, 200);
+    await user.save({ validateBeforeSave: false });
+
+    await Notification.create({
+      user: user._id,
+      type: "verification",
+      title: action === "verify" ? "Student ID verified" : "Student ID not accepted",
+      body:
+        action === "verify"
+          ? "Your badge now shows on every listing and message."
+          : user.studentIdNote || "Send a clearer photo of the card from your profile."
+    });
+
+    res.json({ user: user.toPublic() });
   })
 );
 

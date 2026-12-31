@@ -24,7 +24,7 @@ import Modal from "../components/Modal.jsx";
 import ReportDialog from "../components/ReportDialog.jsx";
 import { api } from "../api/index.js";
 import { inr, timeAgo } from "../lib/format.js";
-import { CONDITION_STYLES, MARK_LEVELS } from "../lib/constants.js";
+import { CONDITION_STYLES, MARK_LEVELS, isAcademic } from "../lib/constants.js";
 import { openChat, pushToast } from "../app/uiSlice.js";
 import { selectIsAuthed, selectUser } from "../app/authSlice.js";
 
@@ -296,8 +296,14 @@ export default function BookDetail() {
               <h2 className="font-display text-[17px] text-ink-900">Details</h2>
               <div className="mt-2">
                 <Fact label="Subject" value={[book.subject, book.subjectCode].filter(Boolean).join(" · ")} />
-                <Fact label="Course" value={[book.stream, book.branch].filter(Boolean).join(" · ")} />
-                <Fact label="Semester" value={book.semester ? `Semester ${book.semester}` : ""} />
+                {isAcademic(book) ? (
+                  <Fact label="Course" value={[book.stream, book.branch].filter(Boolean).join(" · ")} />
+                ) : null}
+                {isAcademic(book) ? (
+                  <Fact label="Semester" value={book.semester ? `Semester ${book.semester}` : ""} />
+                ) : (
+                  <Fact label="Genre" value={book.genre || book.categoryLabel} />
+                )}
                 <Fact label="University" value={book.university} />
                 <Fact label="Publisher" value={book.publisher} />
                 <Fact label="Language" value={book.language} />

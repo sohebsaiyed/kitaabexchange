@@ -23,6 +23,7 @@ import SearchBar from "./SearchBar.jsx";
 import { api } from "../api/index.js";
 import { clearSession, selectIsAuthed, selectUser } from "../app/authSlice.js";
 import { inr } from "../lib/format.js";
+import { bookMetaLine } from "../lib/constants.js";
 
 function useDebounced(value, delay = 250) {
   const [debounced, setDebounced] = useState(value);
@@ -292,7 +293,7 @@ export default function Navbar() {
                   <span className="block truncate text-[12px] font-medium text-ink-900">{book.title}</span>
                   <span className="block truncate text-[10.5px] text-ink-400">
                     {book.author}
-                    {book.category === "general" ? ` · ${book.genre || "General"}` : ` · Sem ${book.semester}`}
+                    {` · ${bookMetaLine(book)}`}
                   </span>
                 </span>
                 <span className="shrink-0 text-[11.5px] font-semibold text-ink-700">{inr(book.price)}</span>

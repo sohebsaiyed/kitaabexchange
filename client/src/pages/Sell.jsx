@@ -88,7 +88,7 @@ export default function Sell() {
     return percent(mrp, price);
   }, [form.mrp, form.price]);
 
-  const isGeneral = form.category === "general";
+  const isGeneral = form.category !== "academic";
 
   const preview = {
     title: form.title || "Your book title",

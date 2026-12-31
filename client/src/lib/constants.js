@@ -154,4 +154,21 @@ export const QUICK_REPLIES = [
   "Which edition is this?"
 ];
 
-export const categoryOf = (book) => (book?.category === "general" ? "general" : "academic");
+/** Academic listings carry a stream, branch and semester; everything else does not. */
+export const isAcademic = (book) => (book?.category || "academic") === "academic";
+
+/** Kept for older callers: "academic" or "other". */
+export const categoryOf = (book) => (isAcademic(book) ? "academic" : "other");
+
+/** The small line printed on a cover: a semester for textbooks, the genre for the rest. */
+export const bookKicker = (book) => {
+  if (!isAcademic(book)) return book?.genre || book?.categoryLabel || "Book";
+  if (book?.semester) return `Semester ${book.semester}`;
+  return book?.subject || "";
+};
+
+/** The meta line under a title: course and semester, or just the genre. */
+export const bookMetaLine = (book) => {
+  if (!isAcademic(book)) return book?.genre || book?.categoryLabel || "";
+  return [book?.stream, book?.semester ? `Sem ${book.semester}` : null].filter(Boolean).join(" · ");
+};
