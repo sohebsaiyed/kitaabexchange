@@ -27,7 +27,8 @@ const bookSchema = new mongoose.Schema(
     // real pair; comics and novels keep the Common / First Year defaults.
     stream: { type: String, enum: STREAMS, default: "Common / First Year", index: true },
     branch: { type: String, enum: BRANCHES, default: "General / Common", index: true },
-    semester: { type: Number, required: true, min: 1, max: 8, default: 1 },
+    // Textbooks carry a semester; comics, novels and comics do not (null).
+    semester: { type: Number, min: 1, max: 8, default: 1 },
     condition: { type: String, required: true, enum: CONDITIONS },
     // Condition meter: what the previous owner left behind.
     conditionScore: { type: Number, default: 3, min: 1, max: 5 },

@@ -329,6 +329,8 @@ router.post(
 
     const book = await Book.create({
       ...body,
+      // Only academic listings belong to a semester.
+      semester: category === "academic" ? body.semester : null,
       category,
       stream,
       branch,
@@ -424,6 +426,7 @@ router.patch(
       book.branch = branch;
     }
     if (book.isFree) book.price = 0;
+    if (book.category !== "academic") book.semester = null;
     if (!book.isFree && book.price >= book.mrp) throw badRequest("Selling price should be lower than the original price");
     if (book.status === "sold" && !book.soldAt) book.soldAt = new Date();
     await book.save();

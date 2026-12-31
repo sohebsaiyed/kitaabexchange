@@ -8,7 +8,7 @@ import BookCover from "../components/BookCover.jsx";
 import Field from "../components/Field.jsx";
 import { api } from "../api/index.js";
 import { inr, timeAgo } from "../lib/format.js";
-import { SEMESTERS } from "../lib/constants.js";
+import { SEMESTERS, bookMetaLine } from "../lib/constants.js";
 import { pushToast } from "../app/uiSlice.js";
 import { selectUser, setUser } from "../app/authSlice.js";
 
@@ -214,7 +214,7 @@ export default function Profile() {
                 </Link>
                 <p className="text-[11px] text-ink-500">
                   {inr(book.price)}
-                  {book.category === "general" ? ` · ${book.genre}` : ` · Sem ${book.semester}`} · {book.views} views ·
+                  {bookMetaLine(book) ? ` · ${bookMetaLine(book)}` : ""} · {book.views} views ·
                   listed {timeAgo(book.createdAt)}
                 </p>
                 <span

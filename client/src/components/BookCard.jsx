@@ -5,7 +5,7 @@ import { BadgeCheck, Heart } from "lucide-react";
 import BookCover from "./BookCover.jsx";
 import { api } from "../api/index.js";
 import { inr } from "../lib/format.js";
-import { categoryOf } from "../lib/constants.js";
+import { bookMetaLine } from "../lib/constants.js";
 import { openChat, pushToast } from "../app/uiSlice.js";
 import { selectIsAuthed } from "../app/authSlice.js";
 
@@ -50,10 +50,7 @@ export default function BookCard({ book, className = "" }) {
     save.mutate();
   };
 
-  const meta =
-    categoryOf(book) === "general"
-      ? book.genre || "General"
-      : [book.stream, book.semester ? `Sem ${book.semester}` : null].filter(Boolean).join(" · ");
+  const meta = bookMetaLine(book);
 
   return (
     <article className={`group relative ${className}`}>

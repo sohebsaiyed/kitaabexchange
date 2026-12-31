@@ -1,4 +1,4 @@
-import { COVER_TONES } from "../lib/constants.js";
+import { COVER_TONES, bookKicker } from "../lib/constants.js";
 
 /**
  * A printed-book cover: solid cloth tone, inset frame, serif title, author rule.
@@ -11,12 +11,7 @@ export default function BookCover({ book, size = "md", className = "" }) {
   const coverUrl = book?.coverUrl || "";
   const isLarge = size === "lg";
   const isSmall = size === "sm";
-  const kicker =
-    book?.category === "general"
-      ? book?.genre || "General"
-      : book?.semester
-      ? `Semester ${book.semester}`
-      : book?.genre || "";
+  const kicker = bookKicker(book);
 
   return (
     <div

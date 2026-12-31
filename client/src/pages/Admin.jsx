@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { bookMetaLine } from "../lib/constants.js";
 import { useDispatch } from "react-redux";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -347,7 +348,7 @@ export default function Admin() {
                   <td>
                     <p className="font-medium text-ink-900">{book.title}</p>
                     <p className="text-[10px] text-ink-400">
-                      {book.category === "general" ? book.genre || "General" : `Sem ${book.semester} · ${book.branch}`}
+                      {bookMetaLine(book) || book.categoryLabel || "—"}
                     </p>
                   </td>
                   <td className="text-ink-600">{book.seller?.name}</td>
