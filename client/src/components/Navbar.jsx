@@ -15,8 +15,8 @@ import {
   FileText,
   Home,
   Layers,
-  Bookmark
-  Bell,
+  Bookmark,
+  Bell
 } from "lucide-react";
 import Avatar from "./Avatar.jsx";
 import SearchBar from "./SearchBar.jsx";
