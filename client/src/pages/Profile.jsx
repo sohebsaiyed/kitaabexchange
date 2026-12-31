@@ -25,6 +25,11 @@ export default function Profile() {
     bio: user?.bio || ""
   });
 
+  const studentId = useMutation({
+    mutationFn: (payload) => api.submitStudentId(payload),
+    onSuccess: () => queryClient.invalidateQueries()
+  });
+
   const listings = useQuery({ queryKey: ["my-books"], queryFn: api.myBooks });
   const bundles = useQuery({ queryKey: ["my-bundles"], queryFn: api.myBundles });
 
@@ -87,9 +92,10 @@ export default function Profile() {
                 <span className="kx-badge bg-sand text-ink-600">
                   {user.college?.shortName || "Campus"} · {user.branch}
                 </span>
-                {user.collegeEmailVerified ? (
+                {user.collegeEmailVerified || user.studentIdVerified ? (
                   <span className="kx-badge bg-sage-50 text-sage-600">
-                    <BadgeCheck size={10} /> Verified
+                    <BadgeCheck size={10} />
+                    {user.studentIdVerified ? "ID verified" : "Verified"}
                   </span>
                 ) : (
                   <span className="kx-badge bg-coral-50 text-coral-700">
@@ -111,6 +117,48 @@ export default function Profile() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-5 rounded-xl border border-ink-100 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="kx-eyebrow">Student ID</p>
+              <p className="mt-1 text-[11px] text-ink-600">
+                {user.studentIdVerified
+                  ? `Verified${user.studentIdNumber ? ` · ${user.studentIdNumber}` : ""}`
+                  : user.studentIdStatus === "pending"
+                  ? "Sent for review. The campus admin checks it within a day."
+                  : user.studentIdStatus === "rejected"
+                  ? "The last card was not accepted. Send a clearer photo."
+                  : "No campus email? Send your ID card number and the admin will verify you."}
+              </p>
+            </div>
+          </div>
+          {user.studentIdVerified ? null : (
+            <form
+              className="mt-3 flex flex-wrap items-end gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+                studentId.mutate({
+                  studentIdNumber: String(data.get("studentIdNumber") || ""),
+                  studentIdProof: String(data.get("studentIdProof") || "")
+                });
+              }}
+            >
+              <label className="min-w-[150px] flex-1">
+                <span className="kx-label">ID card number</span>
+                <input name="studentIdNumber" className="kx-input" defaultValue={user.studentIdNumber || ""} required placeholder="VNC-BCA-2024-118" />
+              </label>
+              <label className="min-w-[150px] flex-1">
+                <span className="kx-label">Photo link (optional)</span>
+                <input name="studentIdProof" className="kx-input" defaultValue={user.studentIdProof || ""} placeholder="Drive or photo link" />
+              </label>
+              <button type="submit" className="kx-btn-primary kx-btn-sm" disabled={studentId.isPending}>
+                {studentId.isPending ? "Sending" : "Send for review"}
+              </button>
+            </form>
+          )}
         </div>
 
         {!user.collegeEmailVerified ? (
