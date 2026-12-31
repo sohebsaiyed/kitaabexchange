@@ -67,10 +67,15 @@ export async function runSeed({ reset = false, quiet = false } = {}) {
       College.deleteMany({})
     ]);
     await clearPdfs();
-    // Rebuild indexes as well. An index left over from an older schema (the text
-    // index that used to treat the language field as an override, say) would keep
-    // rejecting Hindi listings even after the data is reloaded.
-    await Promise.all([Book.syncIndexes(), Note.syncIndexes()]);
+    // Drop the two text-indexed collections outright and build their indexes
+    // again. Deleting documents leaves the old indexes in place, and a stale text
+    // index keeps treating the language field as its override, which rejects
+    // Hindi listings no matter what the schema now says.
+    await Promise.all([
+      Book.collection.drop().catch(() => {}),
+      Note.collection.drop().catch(() => {})
+    ]);
+    await Promise.all([Book.createIndexes(), Note.createIndexes()]);
   }
 
   const collegeMap = new Map();
