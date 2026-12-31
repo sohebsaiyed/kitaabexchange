@@ -5,7 +5,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Mail } from "lucide-react";
 import Field from "../components/Field.jsx";
 import { api } from "../api/index.js";
-import { BRANCHES, SEMESTERS } from "../lib/constants.js";
+import { SEMESTERS, STREAMS, STREAM_BRANCHES } from "../lib/constants.js";
 import { setSession } from "../app/authSlice.js";
 
 export default function Register() {
@@ -16,7 +16,8 @@ export default function Register() {
     email: "",
     password: "",
     collegeId: "",
-    branch: "BCA",
+    stream: "BCA",
+    branch: "Computer Science",
     semester: "1",
     phone: ""
   });
@@ -146,14 +147,35 @@ export default function Register() {
                 </Field>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="Course" htmlFor="reg-branch">
+                  <Field label="Stream / department" htmlFor="reg-stream">
+                    <select
+                      id="reg-stream"
+                      className="kx-input"
+                      value={form.stream}
+                      onChange={(event) =>
+                        setForm({
+                          ...form,
+                          stream: event.target.value,
+                          branch: (STREAM_BRANCHES[event.target.value] || ["General / Common"])[0]
+                        })
+                      }
+                    >
+                      {STREAMS.map((stream) => (
+                        <option key={stream} value={stream}>
+                          {stream}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+
+                  <Field label="Branch" htmlFor="reg-branch">
                     <select
                       id="reg-branch"
                       className="kx-input"
                       value={form.branch}
                       onChange={(event) => setForm({ ...form, branch: event.target.value })}
                     >
-                      {BRANCHES.map((branch) => (
+                      {(STREAM_BRANCHES[form.stream] || ["General / Common"]).map((branch) => (
                         <option key={branch} value={branch}>
                           {branch}
                         </option>
